@@ -1,23 +1,26 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowUpRight, Check, Globe2, LineChart, LockKeyhole, UsersRound } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import heroImage from "@/assets/research-studio.png.asset.json";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({ meta: [{ title: "Aara Insight | Customer research before you invest" }, { name: "description", content: "Bilingual customer research for product founders." }, { property: "og:title", content: "Aara Insight" }, { property: "og:description", content: "Build what customers actually want." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+const points = ["Test product decisions before production", "Learn price expectations from people you want to serve", "Turn feedback into a clear next step"];
 function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+  return <main className="min-h-screen overflow-hidden bg-background">
+    <nav className="page-shell flex h-20 items-center justify-between border-b border-border">
+      <Link to="/" className="font-display text-3xl text-primary">Aara <span className="text-gold">Insight</span></Link>
+      <div className="flex items-center gap-3"><span className="hidden text-sm text-muted-foreground sm:block">English · தமிழ்</span><Button asChild variant="outline"><Link to="/auth">Sign in</Link></Button></div>
+    </nav>
+    <section className="page-shell grid min-h-[690px] items-center gap-12 py-14 lg:grid-cols-[1.05fr_.95fr]">
+      <div className="max-w-xl"><p className="mb-5 text-xs font-bold uppercase tracking-[0.18em] text-gold">Research for considered launches</p><h1 className="text-5xl leading-[0.96] text-primary sm:text-7xl">Build What Customers Actually Want.</h1><p className="mt-7 max-w-lg text-lg leading-8 text-muted-foreground">Replace assumptions with customer evidence. Aara helps product founders research, validate and improve before they invest in production.</p><div className="mt-9 flex flex-wrap gap-3"><Button asChild size="lg"><Link to="/auth">I’m an Entrepreneur <ArrowUpRight /></Link></Button><Button asChild variant="outline" size="lg"><Link to="/auth">I’m a Customer</Link></Button></div><div className="mt-10 grid gap-3">{points.map((point) => <p className="flex items-center gap-3 text-sm" key={point}><span className="flex size-6 items-center justify-center rounded-full bg-secondary text-secondary-foreground"><Check className="size-3" /></span>{point}</p>)}</div></div>
+      <div className="relative"><div className="absolute -left-5 -top-5 h-full w-full border border-gold" /><img className="relative aspect-[1.03] w-full object-cover" src={heroImage.url} alt="Founder reviewing product research" /><div className="absolute bottom-5 left-5 max-w-xs border border-border bg-card p-4"><p className="font-display text-xl text-primary">Evidence, not instinct.</p><p className="mt-1 text-sm text-muted-foreground">From first idea to your next product version.</p></div></div>
+    </section>
+    <section className="border-y border-border bg-card"><div className="page-shell grid gap-8 py-16 md:grid-cols-3"><Feature icon={LineChart} title="Meaningful signals" text="See actual response patterns, price ranges and objections." /><Feature icon={UsersRound} title="Respectful participation" text="Easy, mobile-first questionnaires for your customer community." /><Feature icon={LockKeyhole} title="Private by design" text="Your business details and every response stay appropriately protected." /></div></section>
+    <footer className="page-shell flex flex-wrap items-center justify-between gap-4 py-8 text-sm text-muted-foreground"><span>Understand Before You Invest. Validate Before You Launch.</span><span className="flex items-center gap-2"><Globe2 className="size-4" /> English · தமிழ்</span></footer>
+  </main>;
 }
+function Feature({ icon: Icon, title, text }: { icon: typeof LineChart; title: string; text: string }) { return <article><Icon className="mb-5 size-5 text-gold" /><h2 className="text-2xl text-primary">{title}</h2><p className="mt-2 max-w-sm text-sm leading-6 text-muted-foreground">{text}</p></article>; }

@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795500255287,
+      "tag": "0000_create_research_platform_foundation",
+      "breakpoints": true
+    }
+  ]
+}

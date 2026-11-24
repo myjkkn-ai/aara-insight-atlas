@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+
+- Use Cloud-authenticated browser queries with RLS for user-facing product research data; this keeps each founder and participant limited to their own permitted records.
