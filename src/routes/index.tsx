@@ -12,7 +12,7 @@ const points = ["Test product decisions before production", "Learn price expecta
 function Index() {
   return <main className="min-h-screen overflow-hidden bg-background">
     <nav className="page-shell flex h-20 items-center justify-between border-b border-border">
-      <Link to="/" className="font-display text-3xl text-primary">Meyora</Link>
+      <Link to="/" className="text-2xl font-bold tracking-[0.12em] text-primary">MEYORA</Link>
       <div className="flex items-center gap-3"><span className="hidden text-sm text-muted-foreground sm:block">English · தமிழ்</span><Button asChild variant="outline"><Link to="/auth">Sign in</Link></Button></div>
     </nav>
     <section className="page-shell grid min-h-[690px] items-center gap-12 py-14 lg:grid-cols-[1.05fr_.95fr]">
