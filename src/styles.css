@@ -13,6 +13,7 @@
   --color-accent: var(--accent); --color-accent-foreground: var(--accent-foreground);
   --color-border: var(--border); --color-input: var(--input); --color-ring: var(--ring);
   --color-gold: var(--gold); --color-wine: var(--wine); --color-ivory: var(--ivory);
+  --color-dropdown: var(--dropdown); --color-dropdown-selected: var(--dropdown-selected); --color-dropdown-hover: var(--dropdown-hover); --color-dropdown-border: var(--dropdown-border); --color-dropdown-text: var(--dropdown-text); --color-dropdown-muted: var(--dropdown-muted); --color-dropdown-check: var(--dropdown-check);
 }
 
 :root {
@@ -24,6 +25,7 @@
   --accent: oklch(0.75 0.06 74); --accent-foreground: oklch(0.23 0.03 24);
   --border: oklch(0.8 0.03 55); --input: oklch(0.79 0.028 56); --ring: oklch(0.45 0.09 16);
   --gold: oklch(0.68 0.07 74); --wine: oklch(0.34 0.09 15); --ivory: oklch(0.965 0.014 83);
+  --dropdown: #321019; --dropdown-selected: #641C2B; --dropdown-hover: #4A101C; --dropdown-border: #77505A; --dropdown-text: #F5F0E8; --dropdown-muted: #D8CEC2; --dropdown-check: #B69A68;
 }
 
 @layer base {
