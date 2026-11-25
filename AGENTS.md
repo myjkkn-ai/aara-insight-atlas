@@ -32,3 +32,4 @@ use the editor.
 ## Project architecture
 
 - Use Cloud-authenticated browser queries with RLS for user-facing product research data; this keeps each founder and participant limited to their own permitted records.
+- Keep public shop details in a separate customer-safe profile so private owner and employee data is never exposed through public shop links.

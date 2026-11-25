@@ -16,44 +16,95 @@ export type Database = {
     Tables: {
       businesses: {
         Row: {
+          address: string | null
+          alternative_phone: string | null
           category: string
           contact_email: string | null
           created_at: string
+          custom_category: string | null
           description: string | null
+          district: string | null
+          employee_count: number
           id: string
+          instagram_url: string | null
           location: string | null
           logo_path: string | null
           name: string
+          owner_designation: string
+          owner_email: string | null
+          owner_full_name: string | null
           owner_id: string
+          owner_phone: string | null
+          pincode: string | null
+          registration_status: string
+          shop_code: string | null
+          shop_phone: string | null
+          shop_slug: string | null
+          social_media_url: string | null
           stage: string | null
+          state: string | null
           target_audience: string | null
           updated_at: string
         }
         Insert: {
+          address?: string | null
+          alternative_phone?: string | null
           category: string
           contact_email?: string | null
           created_at?: string
+          custom_category?: string | null
           description?: string | null
+          district?: string | null
+          employee_count?: number
           id?: string
+          instagram_url?: string | null
           location?: string | null
           logo_path?: string | null
           name: string
+          owner_designation?: string
+          owner_email?: string | null
+          owner_full_name?: string | null
           owner_id: string
+          owner_phone?: string | null
+          pincode?: string | null
+          registration_status?: string
+          shop_code?: string | null
+          shop_phone?: string | null
+          shop_slug?: string | null
+          social_media_url?: string | null
           stage?: string | null
+          state?: string | null
           target_audience?: string | null
           updated_at?: string
         }
         Update: {
+          address?: string | null
+          alternative_phone?: string | null
           category?: string
           contact_email?: string | null
           created_at?: string
+          custom_category?: string | null
           description?: string | null
+          district?: string | null
+          employee_count?: number
           id?: string
+          instagram_url?: string | null
           location?: string | null
           logo_path?: string | null
           name?: string
+          owner_designation?: string
+          owner_email?: string | null
+          owner_full_name?: string | null
           owner_id?: string
+          owner_phone?: string | null
+          pincode?: string | null
+          registration_status?: string
+          shop_code?: string | null
+          shop_phone?: string | null
+          shop_slug?: string | null
+          social_media_url?: string | null
           stage?: string | null
+          state?: string | null
           target_audience?: string | null
           updated_at?: string
         }
@@ -309,6 +360,62 @@ export type Database = {
         }
         Relationships: []
       }
+      public_shop_profiles: {
+        Row: {
+          business_id: string
+          custom_category: string | null
+          district: string | null
+          location: string | null
+          registration_status: string
+          shop_category: string
+          shop_code: string
+          shop_description: string | null
+          shop_logo_path: string | null
+          shop_name: string
+          shop_slug: string
+          state: string | null
+          updated_at: string
+        }
+        Insert: {
+          business_id: string
+          custom_category?: string | null
+          district?: string | null
+          location?: string | null
+          registration_status?: string
+          shop_category: string
+          shop_code: string
+          shop_description?: string | null
+          shop_logo_path?: string | null
+          shop_name: string
+          shop_slug: string
+          state?: string | null
+          updated_at?: string
+        }
+        Update: {
+          business_id?: string
+          custom_category?: string | null
+          district?: string | null
+          location?: string | null
+          registration_status?: string
+          shop_category?: string
+          shop_code?: string
+          shop_description?: string | null
+          shop_logo_path?: string | null
+          shop_name?: string
+          shop_slug?: string
+          state?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "public_shop_profiles_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: true
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       research_options: {
         Row: {
           id: string
@@ -468,6 +575,56 @@ export type Database = {
           },
         ]
       }
+      shop_employees: {
+        Row: {
+          created_at: string
+          designation: string
+          employee_email: string | null
+          employee_name: string
+          employee_phone: string | null
+          id: string
+          owner_id: string
+          referral_code: string
+          shop_id: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          designation: string
+          employee_email?: string | null
+          employee_name: string
+          employee_phone?: string | null
+          id?: string
+          owner_id: string
+          referral_code?: string
+          shop_id: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          designation?: string
+          employee_email?: string | null
+          employee_name?: string
+          employee_phone?: string | null
+          id?: string
+          owner_id?: string
+          referral_code?: string
+          shop_id?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "shop_employees_shop_id_fkey"
+            columns: ["shop_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           id: string
@@ -498,6 +655,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      meyora_shop_slug: { Args: { value: string }; Returns: string }
     }
     Enums: {
       account_type: "entrepreneur" | "customer"

@@ -8,6 +8,20 @@
       "when": 1795500255287,
       "tag": "0000_create_research_platform_foundation",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795618575649,
+      "tag": "0001_add_meyora_shop_onboarding",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795618715002,
+      "tag": "0002_validate_meyora_shop_registration",
+      "breakpoints": true
     }
   ]
 }
