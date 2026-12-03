@@ -7,3 +7,4 @@
 - [ ] Build entrepreneur product and campaign workflows
 - [ ] Build customer discovery, questionnaire, and feedback flows
 - [ ] Build live analysis, reports, and improvement tracking
+- [ ] Define the first AARA INSIGHTS platform milestone (awaiting the requested portal or AI workflow choice)
