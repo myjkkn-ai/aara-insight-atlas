@@ -15,7 +15,7 @@ export function QrCodeCard({ shopName, shopUrl }: { shopName: string; shopUrl: s
     if (!image) return;
     const link = document.createElement("a");
     link.href = image;
-    link.download = `${shopName.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-meyora-qr.png`;
+    link.download = `${shopName.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-aara-insights-qr.png`;
     link.click();
   }
 
@@ -26,7 +26,7 @@ export function QrCodeCard({ shopName, shopUrl }: { shopName: string; shopUrl: s
 
   async function share() {
     if (navigator.share) {
-      await navigator.share({ title: `${shopName} on MEYORA`, url: shopUrl });
+      await navigator.share({ title: `${shopName} on AARA INSIGHTS`, url: shopUrl });
       return;
     }
     await copy();
@@ -35,7 +35,7 @@ export function QrCodeCard({ shopName, shopUrl }: { shopName: string; shopUrl: s
   return <section className="border border-border bg-card p-5 sm:p-7">
     <div className="grid gap-7 md:grid-cols-[minmax(180px,230px)_1fr] md:items-center">
       <div className="border border-gold bg-background p-3"><img src={image} alt={`QR code for ${shopName}`} className="aspect-square w-full" /></div>
-      <div><p className="text-xs font-bold uppercase tracking-[0.18em] text-gold">Your shop QR</p><h2 className="mt-2 text-3xl text-primary">{shopName}</h2><p className="mt-2 break-all text-sm text-muted-foreground">{shopUrl}</p><p className="mt-4 text-sm text-muted-foreground">Scan to explore our shop on MEYORA.</p>
+      <div><p className="text-xs font-bold uppercase tracking-[0.18em] text-gold">Your shop QR</p><h2 className="mt-2 text-3xl text-primary">{shopName}</h2><p className="mt-2 break-all text-sm text-muted-foreground">{shopUrl}</p><p className="mt-4 text-sm text-muted-foreground">Scan to explore our shop on AARA INSIGHTS.</p>
         <div className="mt-6 flex flex-wrap gap-2">
           <Button type="button" size="sm" onClick={download}><Download /> Download</Button>
           <Button type="button" size="sm" variant="outline" onClick={() => window.print()}><Printer /> Print</Button>

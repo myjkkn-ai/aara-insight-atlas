@@ -18,7 +18,7 @@ const validShop = {
   social: "",
 };
 
-describe("MEYORA shop registration validation", () => {
+describe("AARA INSIGHTS shop registration validation", () => {
   it("accepts a six-digit Indian pincode and +91 shop phone number", () => {
     expect(shopSchema.safeParse(validShop).success).toBe(true);
   });
