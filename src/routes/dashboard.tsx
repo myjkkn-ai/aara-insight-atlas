@@ -1,7 +1,0 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
-import { BarChart3, ClipboardPlus, FolderPlus, LogOut, Users } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
-import { Button } from "@/components/ui/button";
-export const Route = createFileRoute("/dashboard")({ head: () => ({ meta: [{ title: "Research workspace | Aara Insights" }, { name: "description", content: "Manage product research and campaign progress." }, { property: "og:title", content: "Aara Insights workspace" }, { property: "og:description", content: "Manage product research and campaign progress." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }), component: Dashboard });
-function Dashboard(){ const navigate=useNavigate(); useEffect(()=>{void (async()=>{const {data:{user}}=await supabase.auth.getUser();if(!user){await navigate({to:"/auth"});return;}const {data:business}=await supabase.from("businesses").select("id").eq("owner_id",user.id).maybeSingle();await navigate({to:business?"/entrepreneur/shop":"/entrepreneur/register"});})();},[navigate]);return <main className="grid min-h-screen place-items-center bg-background"><p className="text-sm text-muted-foreground">Opening your AARA INSIGHTS workspace…</p></main>; }

@@ -12,9 +12,11 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
-import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthCallbackRouteImport } from './routes/auth_.callback'
 import { Route as ShopSlugRouteImport } from './routes/shop.$slug'
+import { Route as AuthenticatedCustomerOnboardingRouteImport } from './routes/_authenticated/customer.onboarding'
 import { Route as AuthenticatedEntrepreneurProductsRouteImport } from './routes/_authenticated/entrepreneur/products'
 import { Route as AuthenticatedEntrepreneurRegisterRouteImport } from './routes/_authenticated/entrepreneur/register'
 import { Route as AuthenticatedEntrepreneurShopRouteImport } from './routes/_authenticated/entrepreneur/shop'
@@ -34,14 +36,19 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DashboardRoute = DashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthCallbackRoute = AuthCallbackRouteImport.update({
+  id: '/auth_/callback',
+  path: '/auth/callback',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ShopSlugRoute = ShopSlugRouteImport.update({
@@ -49,6 +56,12 @@ const ShopSlugRoute = ShopSlugRouteImport.update({
   path: '/shop/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedCustomerOnboardingRoute =
+  AuthenticatedCustomerOnboardingRouteImport.update({
+    id: '/customer/onboarding',
+    path: '/customer/onboarding',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedEntrepreneurProductsRoute =
   AuthenticatedEntrepreneurProductsRouteImport.update({
     id: '/entrepreneur/products',
@@ -77,9 +90,11 @@ const AuthenticatedEntrepreneurSuccessRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
-  '/dashboard': typeof DashboardRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/auth/callback': typeof AuthCallbackRoute
   '/shop/$slug': typeof ShopSlugRoute
+  '/customer/onboarding': typeof AuthenticatedCustomerOnboardingRoute
   '/entrepreneur/products': typeof AuthenticatedEntrepreneurProductsRoute
   '/entrepreneur/register': typeof AuthenticatedEntrepreneurRegisterRoute
   '/entrepreneur/shop': typeof AuthenticatedEntrepreneurShopRoute
@@ -88,9 +103,11 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
-  '/dashboard': typeof DashboardRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/auth/callback': typeof AuthCallbackRoute
   '/shop/$slug': typeof ShopSlugRoute
+  '/customer/onboarding': typeof AuthenticatedCustomerOnboardingRoute
   '/entrepreneur/products': typeof AuthenticatedEntrepreneurProductsRoute
   '/entrepreneur/register': typeof AuthenticatedEntrepreneurRegisterRoute
   '/entrepreneur/shop': typeof AuthenticatedEntrepreneurShopRoute
@@ -101,9 +118,11 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
-  '/dashboard': typeof DashboardRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/auth_/callback': typeof AuthCallbackRoute
   '/shop/$slug': typeof ShopSlugRoute
+  '/_authenticated/customer/onboarding': typeof AuthenticatedCustomerOnboardingRoute
   '/_authenticated/entrepreneur/products': typeof AuthenticatedEntrepreneurProductsRoute
   '/_authenticated/entrepreneur/register': typeof AuthenticatedEntrepreneurRegisterRoute
   '/_authenticated/entrepreneur/shop': typeof AuthenticatedEntrepreneurShopRoute
@@ -114,9 +133,11 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
-    | '/dashboard'
     | '/reset-password'
+    | '/dashboard'
+    | '/auth/callback'
     | '/shop/$slug'
+    | '/customer/onboarding'
     | '/entrepreneur/products'
     | '/entrepreneur/register'
     | '/entrepreneur/shop'
@@ -125,9 +146,11 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
-    | '/dashboard'
     | '/reset-password'
+    | '/dashboard'
+    | '/auth/callback'
     | '/shop/$slug'
+    | '/customer/onboarding'
     | '/entrepreneur/products'
     | '/entrepreneur/register'
     | '/entrepreneur/shop'
@@ -137,9 +160,11 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/auth'
-    | '/dashboard'
     | '/reset-password'
+    | '/_authenticated/dashboard'
+    | '/auth_/callback'
     | '/shop/$slug'
+    | '/_authenticated/customer/onboarding'
     | '/_authenticated/entrepreneur/products'
     | '/_authenticated/entrepreneur/register'
     | '/_authenticated/entrepreneur/shop'
@@ -150,8 +175,8 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
-  DashboardRoute: typeof DashboardRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  AuthCallbackRoute: typeof AuthCallbackRoute
   ShopSlugRoute: typeof ShopSlugRoute
 }
 
@@ -178,18 +203,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/dashboard': {
-      id: '/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof DashboardRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/reset-password': {
       id: '/reset-password'
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/auth_/callback': {
+      id: '/auth_/callback'
+      path: '/auth/callback'
+      fullPath: '/auth/callback'
+      preLoaderRoute: typeof AuthCallbackRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/shop/$slug': {
@@ -198,6 +230,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/shop/$slug'
       preLoaderRoute: typeof ShopSlugRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/customer/onboarding': {
+      id: '/_authenticated/customer/onboarding'
+      path: '/customer/onboarding'
+      fullPath: '/customer/onboarding'
+      preLoaderRoute: typeof AuthenticatedCustomerOnboardingRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/entrepreneur/products': {
       id: '/_authenticated/entrepreneur/products'
@@ -231,6 +270,8 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedCustomerOnboardingRoute: typeof AuthenticatedCustomerOnboardingRoute
   AuthenticatedEntrepreneurProductsRoute: typeof AuthenticatedEntrepreneurProductsRoute
   AuthenticatedEntrepreneurRegisterRoute: typeof AuthenticatedEntrepreneurRegisterRoute
   AuthenticatedEntrepreneurShopRoute: typeof AuthenticatedEntrepreneurShopRoute
@@ -238,6 +279,8 @@ interface AuthenticatedRouteRouteChildren {
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedCustomerOnboardingRoute: AuthenticatedCustomerOnboardingRoute,
   AuthenticatedEntrepreneurProductsRoute:
     AuthenticatedEntrepreneurProductsRoute,
   AuthenticatedEntrepreneurRegisterRoute:
@@ -253,8 +296,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
-  DashboardRoute: DashboardRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  AuthCallbackRoute: AuthCallbackRoute,
   ShopSlugRoute: ShopSlugRoute,
 }
 export const routeTree = rootRouteImport
