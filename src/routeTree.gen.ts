@@ -10,18 +10,23 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
-import { Route as EntrepreneurProductsRouteImport } from './routes/entrepreneur.products'
-import { Route as EntrepreneurRegisterRouteImport } from './routes/entrepreneur.register'
-import { Route as EntrepreneurShopRouteImport } from './routes/entrepreneur.shop'
-import { Route as EntrepreneurSuccessRouteImport } from './routes/entrepreneur.success'
 import { Route as ShopSlugRouteImport } from './routes/shop.$slug'
+import { Route as AuthenticatedEntrepreneurProductsRouteImport } from './routes/_authenticated/entrepreneur/products'
+import { Route as AuthenticatedEntrepreneurRegisterRouteImport } from './routes/_authenticated/entrepreneur/register'
+import { Route as AuthenticatedEntrepreneurShopRouteImport } from './routes/_authenticated/entrepreneur/shop'
+import { Route as AuthenticatedEntrepreneurSuccessRouteImport } from './routes/_authenticated/entrepreneur/success'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -39,65 +44,70 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
-const EntrepreneurProductsRoute = EntrepreneurProductsRouteImport.update({
-  id: '/entrepreneur/products',
-  path: '/entrepreneur/products',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EntrepreneurRegisterRoute = EntrepreneurRegisterRouteImport.update({
-  id: '/entrepreneur/register',
-  path: '/entrepreneur/register',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EntrepreneurShopRoute = EntrepreneurShopRouteImport.update({
-  id: '/entrepreneur/shop',
-  path: '/entrepreneur/shop',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EntrepreneurSuccessRoute = EntrepreneurSuccessRouteImport.update({
-  id: '/entrepreneur/success',
-  path: '/entrepreneur/success',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ShopSlugRoute = ShopSlugRouteImport.update({
   id: '/shop/$slug',
   path: '/shop/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedEntrepreneurProductsRoute =
+  AuthenticatedEntrepreneurProductsRouteImport.update({
+    id: '/entrepreneur/products',
+    path: '/entrepreneur/products',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedEntrepreneurRegisterRoute =
+  AuthenticatedEntrepreneurRegisterRouteImport.update({
+    id: '/entrepreneur/register',
+    path: '/entrepreneur/register',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedEntrepreneurShopRoute =
+  AuthenticatedEntrepreneurShopRouteImport.update({
+    id: '/entrepreneur/shop',
+    path: '/entrepreneur/shop',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedEntrepreneurSuccessRoute =
+  AuthenticatedEntrepreneurSuccessRouteImport.update({
+    id: '/entrepreneur/success',
+    path: '/entrepreneur/success',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/dashboard': typeof DashboardRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/entrepreneur/products': typeof EntrepreneurProductsRoute
-  '/entrepreneur/register': typeof EntrepreneurRegisterRoute
-  '/entrepreneur/shop': typeof EntrepreneurShopRoute
-  '/entrepreneur/success': typeof EntrepreneurSuccessRoute
   '/shop/$slug': typeof ShopSlugRoute
+  '/entrepreneur/products': typeof AuthenticatedEntrepreneurProductsRoute
+  '/entrepreneur/register': typeof AuthenticatedEntrepreneurRegisterRoute
+  '/entrepreneur/shop': typeof AuthenticatedEntrepreneurShopRoute
+  '/entrepreneur/success': typeof AuthenticatedEntrepreneurSuccessRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/dashboard': typeof DashboardRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/entrepreneur/products': typeof EntrepreneurProductsRoute
-  '/entrepreneur/register': typeof EntrepreneurRegisterRoute
-  '/entrepreneur/shop': typeof EntrepreneurShopRoute
-  '/entrepreneur/success': typeof EntrepreneurSuccessRoute
   '/shop/$slug': typeof ShopSlugRoute
+  '/entrepreneur/products': typeof AuthenticatedEntrepreneurProductsRoute
+  '/entrepreneur/register': typeof AuthenticatedEntrepreneurRegisterRoute
+  '/entrepreneur/shop': typeof AuthenticatedEntrepreneurShopRoute
+  '/entrepreneur/success': typeof AuthenticatedEntrepreneurSuccessRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/dashboard': typeof DashboardRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/entrepreneur/products': typeof EntrepreneurProductsRoute
-  '/entrepreneur/register': typeof EntrepreneurRegisterRoute
-  '/entrepreneur/shop': typeof EntrepreneurShopRoute
-  '/entrepreneur/success': typeof EntrepreneurSuccessRoute
   '/shop/$slug': typeof ShopSlugRoute
+  '/_authenticated/entrepreneur/products': typeof AuthenticatedEntrepreneurProductsRoute
+  '/_authenticated/entrepreneur/register': typeof AuthenticatedEntrepreneurRegisterRoute
+  '/_authenticated/entrepreneur/shop': typeof AuthenticatedEntrepreneurShopRoute
+  '/_authenticated/entrepreneur/success': typeof AuthenticatedEntrepreneurSuccessRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -106,44 +116,42 @@ export interface FileRouteTypes {
     | '/auth'
     | '/dashboard'
     | '/reset-password'
+    | '/shop/$slug'
     | '/entrepreneur/products'
     | '/entrepreneur/register'
     | '/entrepreneur/shop'
     | '/entrepreneur/success'
-    | '/shop/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/auth'
     | '/dashboard'
     | '/reset-password'
+    | '/shop/$slug'
     | '/entrepreneur/products'
     | '/entrepreneur/register'
     | '/entrepreneur/shop'
     | '/entrepreneur/success'
-    | '/shop/$slug'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/auth'
     | '/dashboard'
     | '/reset-password'
-    | '/entrepreneur/products'
-    | '/entrepreneur/register'
-    | '/entrepreneur/shop'
-    | '/entrepreneur/success'
     | '/shop/$slug'
+    | '/_authenticated/entrepreneur/products'
+    | '/_authenticated/entrepreneur/register'
+    | '/_authenticated/entrepreneur/shop'
+    | '/_authenticated/entrepreneur/success'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   DashboardRoute: typeof DashboardRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
-  EntrepreneurProductsRoute: typeof EntrepreneurProductsRoute
-  EntrepreneurRegisterRoute: typeof EntrepreneurRegisterRoute
-  EntrepreneurShopRoute: typeof EntrepreneurShopRoute
-  EntrepreneurSuccessRoute: typeof EntrepreneurSuccessRoute
   ShopSlugRoute: typeof ShopSlugRoute
 }
 
@@ -154,6 +162,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -177,34 +192,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/entrepreneur/products': {
-      id: '/entrepreneur/products'
-      path: '/entrepreneur/products'
-      fullPath: '/entrepreneur/products'
-      preLoaderRoute: typeof EntrepreneurProductsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/entrepreneur/register': {
-      id: '/entrepreneur/register'
-      path: '/entrepreneur/register'
-      fullPath: '/entrepreneur/register'
-      preLoaderRoute: typeof EntrepreneurRegisterRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/entrepreneur/shop': {
-      id: '/entrepreneur/shop'
-      path: '/entrepreneur/shop'
-      fullPath: '/entrepreneur/shop'
-      preLoaderRoute: typeof EntrepreneurShopRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/entrepreneur/success': {
-      id: '/entrepreneur/success'
-      path: '/entrepreneur/success'
-      fullPath: '/entrepreneur/success'
-      preLoaderRoute: typeof EntrepreneurSuccessRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/shop/$slug': {
       id: '/shop/$slug'
       path: '/shop/$slug'
@@ -212,18 +199,62 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShopSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/entrepreneur/products': {
+      id: '/_authenticated/entrepreneur/products'
+      path: '/entrepreneur/products'
+      fullPath: '/entrepreneur/products'
+      preLoaderRoute: typeof AuthenticatedEntrepreneurProductsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/entrepreneur/register': {
+      id: '/_authenticated/entrepreneur/register'
+      path: '/entrepreneur/register'
+      fullPath: '/entrepreneur/register'
+      preLoaderRoute: typeof AuthenticatedEntrepreneurRegisterRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/entrepreneur/shop': {
+      id: '/_authenticated/entrepreneur/shop'
+      path: '/entrepreneur/shop'
+      fullPath: '/entrepreneur/shop'
+      preLoaderRoute: typeof AuthenticatedEntrepreneurShopRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/entrepreneur/success': {
+      id: '/_authenticated/entrepreneur/success'
+      path: '/entrepreneur/success'
+      fullPath: '/entrepreneur/success'
+      preLoaderRoute: typeof AuthenticatedEntrepreneurSuccessRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedEntrepreneurProductsRoute: typeof AuthenticatedEntrepreneurProductsRoute
+  AuthenticatedEntrepreneurRegisterRoute: typeof AuthenticatedEntrepreneurRegisterRoute
+  AuthenticatedEntrepreneurShopRoute: typeof AuthenticatedEntrepreneurShopRoute
+  AuthenticatedEntrepreneurSuccessRoute: typeof AuthenticatedEntrepreneurSuccessRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedEntrepreneurProductsRoute:
+    AuthenticatedEntrepreneurProductsRoute,
+  AuthenticatedEntrepreneurRegisterRoute:
+    AuthenticatedEntrepreneurRegisterRoute,
+  AuthenticatedEntrepreneurShopRoute: AuthenticatedEntrepreneurShopRoute,
+  AuthenticatedEntrepreneurSuccessRoute: AuthenticatedEntrepreneurSuccessRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   DashboardRoute: DashboardRoute,
   ResetPasswordRoute: ResetPasswordRoute,
-  EntrepreneurProductsRoute: EntrepreneurProductsRoute,
-  EntrepreneurRegisterRoute: EntrepreneurRegisterRoute,
-  EntrepreneurShopRoute: EntrepreneurShopRoute,
-  EntrepreneurSuccessRoute: EntrepreneurSuccessRoute,
   ShopSlugRoute: ShopSlugRoute,
 }
 export const routeTree = rootRouteImport

@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { QrCodeCard } from "@/components/qr-code-card";
 import { supabase } from "@/integrations/supabase/client";
 
-export const Route = createFileRoute("/entrepreneur/success")({
+export const Route = createFileRoute("/_authenticated/entrepreneur/success")({
   validateSearch: (search: Record<string, unknown>) => ({ shop: typeof search["shop"] === "string" ? search["shop"] : "" }),
   head: () => ({ meta: [{ title: "Shop connected | AARA INSIGHTS" }, { name: "description", content: "Your AARA INSIGHTS shop identity is ready to share." }, { property: "og:title", content: "Shop connected | AARA INSIGHTS" }, { property: "og:description", content: "Your AARA INSIGHTS shop identity is ready to share." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: EntrepreneurSuccess,

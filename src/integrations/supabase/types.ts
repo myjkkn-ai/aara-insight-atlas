@@ -46,6 +46,7 @@ export type Database = {
           target_audience: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           alternative_phone?: string | null
@@ -118,6 +119,7 @@ export type Database = {
           source: string
           submitted_at: string
         }
+        ComputedFields: never
         Insert: {
           campaign_id: string
           id?: string
@@ -157,6 +159,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           closing_date?: string | null
           created_at?: string
@@ -205,6 +208,7 @@ export type Database = {
           sort_order: number
           storage_path: string
         }
+        ComputedFields: never
         Insert: {
           alt_text?: string | null
           created_at?: string
@@ -233,6 +237,51 @@ export type Database = {
           },
         ]
       }
+      product_variants: {
+        Row: {
+          created_at: string
+          id: string
+          inventory_quantity: number
+          name: string
+          owner_id: string
+          price_adjustment: number
+          product_id: string
+          sku: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          inventory_quantity?: number
+          name: string
+          owner_id: string
+          price_adjustment?: number
+          product_id: string
+          sku?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          inventory_quantity?: number
+          name?: string
+          owner_id?: string
+          price_adjustment?: number
+          product_id?: string
+          sku?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_variants_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       product_versions: {
         Row: {
           change_notes: string
@@ -243,6 +292,7 @@ export type Database = {
           product_id: string
           version_label: string
         }
+        ComputedFields: never
         Insert: {
           change_notes: string
           created_at?: string
@@ -281,13 +331,17 @@ export type Database = {
           expected_price: number | null
           features: string[]
           id: string
+          inventory_quantity: number
+          low_stock_threshold: number
           materials: string | null
           name: string
           owner_id: string
           research_objective: string | null
+          sku: string | null
           target_customer: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           category: string
@@ -297,10 +351,13 @@ export type Database = {
           expected_price?: number | null
           features?: string[]
           id?: string
+          inventory_quantity?: number
+          low_stock_threshold?: number
           materials?: string | null
           name: string
           owner_id: string
           research_objective?: string | null
+          sku?: string | null
           target_customer?: string | null
           updated_at?: string
         }
@@ -313,10 +370,13 @@ export type Database = {
           expected_price?: number | null
           features?: string[]
           id?: string
+          inventory_quantity?: number
+          low_stock_threshold?: number
           materials?: string | null
           name?: string
           owner_id?: string
           research_objective?: string | null
+          sku?: string | null
           target_customer?: string | null
           updated_at?: string
         }
@@ -340,6 +400,7 @@ export type Database = {
           preferred_language: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           account_type?: Database["public"]["Enums"]["account_type"] | null
           created_at?: string
@@ -376,6 +437,7 @@ export type Database = {
           state: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           custom_category?: string | null
@@ -425,6 +487,7 @@ export type Database = {
           sort_order: number
           value: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           label: string
@@ -462,6 +525,7 @@ export type Database = {
           sort_order: number
           type: Database["public"]["Enums"]["question_type"]
         }
+        ComputedFields: never
         Insert: {
           campaign_id: string
           created_at?: string
@@ -496,16 +560,17 @@ export type Database = {
         Row: {
           campaign_id: string
           created_at: string
-          findings: Json
+          findings: NonNullable<Json>
           id: string
           owner_id: string
           summary: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           campaign_id: string
           created_at?: string
-          findings?: Json
+          findings?: NonNullable<Json>
           id?: string
           owner_id: string
           summary?: string | null
@@ -514,7 +579,7 @@ export type Database = {
         Update: {
           campaign_id?: string
           created_at?: string
-          findings?: Json
+          findings?: NonNullable<Json>
           id?: string
           owner_id?: string
           summary?: string | null
@@ -540,6 +605,7 @@ export type Database = {
           rating: number | null
           response_id: string
         }
+        ComputedFields: never
         Insert: {
           answer_text?: string | null
           answer_values?: string[]
@@ -589,6 +655,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           designation: string
@@ -631,6 +698,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
@@ -659,7 +727,7 @@ export type Database = {
     }
     Enums: {
       account_type: "entrepreneur" | "customer"
-      app_role: "admin" | "user"
+      app_role: "admin" | "user" | "entrepreneur" | "customer"
       campaign_status: "draft" | "published" | "closed"
       question_type:
         | "single_choice"
@@ -797,7 +865,7 @@ export const Constants = {
   public: {
     Enums: {
       account_type: ["entrepreneur", "customer"],
-      app_role: ["admin", "user"],
+      app_role: ["admin", "user", "entrepreneur", "customer"],
       campaign_status: ["draft", "published", "closed"],
       question_type: [
         "single_choice",

@@ -11,7 +11,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { caretAfterFormatting, formatIndianPhoneInput, formatUppercaseForTyping, normalizeUppercaseText } from "@/lib/form-input";
 import { employeeRoles, employeeSchema, ownerSchema, shopCategories, shopSchema, type EmployeeForm, type OwnerForm, type ShopForm } from "@/lib/shop-schema";
 
-export const Route = createFileRoute("/entrepreneur/register")({
+export const Route = createFileRoute("/_authenticated/entrepreneur/register")({
   head: () => ({ meta: [{ title: "Register your shop | AARA INSIGHTS" }, { name: "description", content: "Create your digital shop identity with AARA INSIGHTS." }, { property: "og:title", content: "Register your shop | AARA INSIGHTS" }, { property: "og:description", content: "Create your digital shop identity with AARA INSIGHTS." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: EntrepreneurRegister,
 });
