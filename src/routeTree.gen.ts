@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as EntrepreneurProductsRouteImport } from './routes/entrepreneur.products'
 import { Route as EntrepreneurRegisterRouteImport } from './routes/entrepreneur.register'
 import { Route as EntrepreneurShopRouteImport } from './routes/entrepreneur.shop'
 import { Route as EntrepreneurSuccessRouteImport } from './routes/entrepreneur.success'
@@ -36,6 +37,11 @@ const DashboardRoute = DashboardRouteImport.update({
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EntrepreneurProductsRoute = EntrepreneurProductsRouteImport.update({
+  id: '/entrepreneur/products',
+  path: '/entrepreneur/products',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EntrepreneurRegisterRoute = EntrepreneurRegisterRouteImport.update({
@@ -64,6 +70,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/dashboard': typeof DashboardRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/entrepreneur/products': typeof EntrepreneurProductsRoute
   '/entrepreneur/register': typeof EntrepreneurRegisterRoute
   '/entrepreneur/shop': typeof EntrepreneurShopRoute
   '/entrepreneur/success': typeof EntrepreneurSuccessRoute
@@ -74,6 +81,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/dashboard': typeof DashboardRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/entrepreneur/products': typeof EntrepreneurProductsRoute
   '/entrepreneur/register': typeof EntrepreneurRegisterRoute
   '/entrepreneur/shop': typeof EntrepreneurShopRoute
   '/entrepreneur/success': typeof EntrepreneurSuccessRoute
@@ -85,6 +93,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/dashboard': typeof DashboardRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/entrepreneur/products': typeof EntrepreneurProductsRoute
   '/entrepreneur/register': typeof EntrepreneurRegisterRoute
   '/entrepreneur/shop': typeof EntrepreneurShopRoute
   '/entrepreneur/success': typeof EntrepreneurSuccessRoute
@@ -97,6 +106,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/dashboard'
     | '/reset-password'
+    | '/entrepreneur/products'
     | '/entrepreneur/register'
     | '/entrepreneur/shop'
     | '/entrepreneur/success'
@@ -107,6 +117,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/dashboard'
     | '/reset-password'
+    | '/entrepreneur/products'
     | '/entrepreneur/register'
     | '/entrepreneur/shop'
     | '/entrepreneur/success'
@@ -117,6 +128,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/dashboard'
     | '/reset-password'
+    | '/entrepreneur/products'
     | '/entrepreneur/register'
     | '/entrepreneur/shop'
     | '/entrepreneur/success'
@@ -128,6 +140,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   DashboardRoute: typeof DashboardRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  EntrepreneurProductsRoute: typeof EntrepreneurProductsRoute
   EntrepreneurRegisterRoute: typeof EntrepreneurRegisterRoute
   EntrepreneurShopRoute: typeof EntrepreneurShopRoute
   EntrepreneurSuccessRoute: typeof EntrepreneurSuccessRoute
@@ -162,6 +175,13 @@ declare module '@tanstack/react-router' {
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/entrepreneur/products': {
+      id: '/entrepreneur/products'
+      path: '/entrepreneur/products'
+      fullPath: '/entrepreneur/products'
+      preLoaderRoute: typeof EntrepreneurProductsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/entrepreneur/register': {
@@ -200,6 +220,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   DashboardRoute: DashboardRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  EntrepreneurProductsRoute: EntrepreneurProductsRoute,
   EntrepreneurRegisterRoute: EntrepreneurRegisterRoute,
   EntrepreneurShopRoute: EntrepreneurShopRoute,
   EntrepreneurSuccessRoute: EntrepreneurSuccessRoute,

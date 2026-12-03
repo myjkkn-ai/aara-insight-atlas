@@ -35,3 +35,4 @@ use the editor.
 - Keep public shop details in a separate customer-safe profile so private owner and employee data is never exposed through public shop links.
 - Keep selection menus on the shared Select component so registration flows inherit the same accessible layering and brand treatment.
 - Keep registration text formatting in reusable helpers so uppercase and whitespace rules remain consistent across dynamic form sections.
+- Keep entrepreneur product CRUD in its own route and scope every product query to the signed-in owner so the dashboard stays focused and access remains private.
