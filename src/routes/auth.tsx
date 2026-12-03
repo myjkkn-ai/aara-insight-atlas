@@ -6,6 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { normalizeAuthEmail } from "@/lib/auth-input";
 
 function verificationRedirectUrl() { return `${window.location.origin}/auth/callback`; }
 
@@ -28,17 +29,19 @@ function Auth() {
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     setLoading(true);
+    const normalizedEmail = normalizeAuthEmail(email);
+    setEmail(normalizedEmail);
     const result = signup
-      ? await supabase.auth.signUp({ email, password, options: { data: { full_name: name, account_type: accountType }, emailRedirectTo: verificationRedirectUrl() } })
-      : await supabase.auth.signInWithPassword({ email, password });
+      ? await supabase.auth.signUp({ email: normalizedEmail, password, options: { data: { full_name: name, account_type: accountType }, emailRedirectTo: verificationRedirectUrl() } })
+      : await supabase.auth.signInWithPassword({ email: normalizedEmail, password });
     setLoading(false);
     if (result.error) { toast.error(result.error.message); return; }
-    if (signup && !result.data.session) { setPendingEmail(email); return; }
+    if (signup && !result.data.session) { setPendingEmail(normalizedEmail); return; }
     await navigate({ to: "/dashboard" });
   }
 
   async function resendVerification() {
-    const address = pendingEmail ?? email;
+    const address = normalizeAuthEmail(pendingEmail ?? email);
     if (!address) { toast.error("Enter your email first."); return; }
     setResending(true);
     const { error } = await supabase.auth.resend({ type: "signup", email: address, options: { emailRedirectTo: verificationRedirectUrl() } });
@@ -48,8 +51,10 @@ function Auth() {
   }
 
   async function reset() {
-    if (!email) { toast.error("Enter your email first."); return; }
-    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/reset-password` });
+    const normalizedEmail = normalizeAuthEmail(email);
+    if (!normalizedEmail) { toast.error("Enter your email first."); return; }
+    setEmail(normalizedEmail);
+    const { error } = await supabase.auth.resetPasswordForEmail(normalizedEmail, { redirectTo: `${window.location.origin}/reset-password` });
     if (error) toast.error(error.message); else toast.success("Password reset email sent.");
   }
 

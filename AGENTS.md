@@ -38,3 +38,4 @@ use the editor.
 - Keep entrepreneur product CRUD in its own route and scope every product query to the signed-in owner so the dashboard stays focused and access remains private.
 - Keep entrepreneur product media, variations, and inventory tied to the signed-in owner and their parent product, so product management remains private and secure.
 - Keep email verification on a public callback route and resolve the next protected destination from the verified account role and business status.
+- Normalize email addresses in one reusable helper before all authentication requests so login, verification resend, and password recovery use the same account identity.
