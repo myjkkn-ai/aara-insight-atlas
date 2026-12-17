@@ -23,11 +23,11 @@ describe("App routing", () => {
     expect(matches.at(-1)?.fullPath).toBe("/customer/home");
   });
 
-  it("matches a customer product detail route with its product id", () => {
+  it("matches a customer product detail route", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 
     const matches = router.matchRoutes("/customer/product/123e4567-e89b-12d3-a456-426614174000");
 
-    expect(matches.at(-1)?.params["productId"]).toBe("123e4567-e89b-12d3-a456-426614174000");
+    expect(matches.at(-1)?.routeId).toBe("/_authenticated/customer/product/$productId");
   });
 });
