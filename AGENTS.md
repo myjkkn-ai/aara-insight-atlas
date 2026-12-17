@@ -39,3 +39,4 @@ use the editor.
 - Keep entrepreneur product media, variations, and inventory tied to the signed-in owner and their parent product, so product management remains private and secure.
 - Keep email verification on a public callback route and resolve the next protected destination from the verified account role and business status.
 - Normalize email addresses in one reusable helper before all authentication requests so login, verification resend, and password recovery use the same account identity.
+- Keep customer commerce records, preferences, and virtual previews scoped to the signed-in customer; expose only customer-safe product, shop, and media details for discovery.

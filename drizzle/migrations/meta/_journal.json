@@ -50,6 +50,20 @@
       "when": 1796288657309,
       "tag": "0006_restrict_role_helper_execution",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797501609761,
+      "tag": "0007_add_customer_commerce_and_preview",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797501640715,
+      "tag": "0008_index_customer_variant_relations",
+      "breakpoints": true
     }
   ]
 }

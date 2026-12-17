@@ -10,7 +10,7 @@ describe("post-verification navigation", () => {
     expect(postVerificationPath("entrepreneur", true)).toBe("/entrepreneur/shop");
   });
 
-  it("sends a newly verified customer to customer onboarding", () => {
-    expect(postVerificationPath("customer", false)).toBe("/customer/onboarding");
+  it("sends a newly verified customer to the customer discovery home", () => {
+    expect(postVerificationPath("customer", false)).toBe("/customer/home");
   });
 });

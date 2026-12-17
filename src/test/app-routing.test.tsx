@@ -14,4 +14,20 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("matches the protected customer discovery route", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/customer/home");
+
+    expect(matches.at(-1)?.fullPath).toBe("/customer/home");
+  });
+
+  it("matches a customer product detail route with its product id", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/customer/product/123e4567-e89b-12d3-a456-426614174000");
+
+    expect(matches.at(-1)?.params["productId"]).toBe("123e4567-e89b-12d3-a456-426614174000");
+  });
 });

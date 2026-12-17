@@ -1,0 +1,2 @@
+CREATE INDEX IF NOT EXISTS customer_cart_items_variant_id_idx ON public.customer_cart_items(variant_id);
+CREATE INDEX IF NOT EXISTS customer_order_items_variant_id_idx ON public.customer_order_items(variant_id);

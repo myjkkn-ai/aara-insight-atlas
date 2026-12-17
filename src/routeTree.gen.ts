@@ -16,11 +16,16 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthCallbackRouteImport } from './routes/auth_.callback'
 import { Route as ShopSlugRouteImport } from './routes/shop.$slug'
+import { Route as AuthenticatedCustomerCartRouteImport } from './routes/_authenticated/customer/cart'
+import { Route as AuthenticatedCustomerDashboardRouteImport } from './routes/_authenticated/customer/dashboard'
+import { Route as AuthenticatedCustomerHomeRouteImport } from './routes/_authenticated/customer/home'
 import { Route as AuthenticatedCustomerOnboardingRouteImport } from './routes/_authenticated/customer.onboarding'
+import { Route as AuthenticatedCustomerPreviewRouteImport } from './routes/_authenticated/customer/preview'
 import { Route as AuthenticatedEntrepreneurProductsRouteImport } from './routes/_authenticated/entrepreneur/products'
 import { Route as AuthenticatedEntrepreneurRegisterRouteImport } from './routes/_authenticated/entrepreneur/register'
 import { Route as AuthenticatedEntrepreneurShopRouteImport } from './routes/_authenticated/entrepreneur/shop'
 import { Route as AuthenticatedEntrepreneurSuccessRouteImport } from './routes/_authenticated/entrepreneur/success'
+import { Route as AuthenticatedCustomerProductProductIdRouteImport } from './routes/_authenticated/customer/product.$productId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -56,10 +61,34 @@ const ShopSlugRoute = ShopSlugRouteImport.update({
   path: '/shop/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedCustomerCartRoute =
+  AuthenticatedCustomerCartRouteImport.update({
+    id: '/customer/cart',
+    path: '/customer/cart',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedCustomerDashboardRoute =
+  AuthenticatedCustomerDashboardRouteImport.update({
+    id: '/customer/dashboard',
+    path: '/customer/dashboard',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedCustomerHomeRoute =
+  AuthenticatedCustomerHomeRouteImport.update({
+    id: '/customer/home',
+    path: '/customer/home',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedCustomerOnboardingRoute =
   AuthenticatedCustomerOnboardingRouteImport.update({
     id: '/customer/onboarding',
     path: '/customer/onboarding',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedCustomerPreviewRoute =
+  AuthenticatedCustomerPreviewRouteImport.update({
+    id: '/customer/preview',
+    path: '/customer/preview',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedEntrepreneurProductsRoute =
@@ -86,6 +115,12 @@ const AuthenticatedEntrepreneurSuccessRoute =
     path: '/entrepreneur/success',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedCustomerProductProductIdRoute =
+  AuthenticatedCustomerProductProductIdRouteImport.update({
+    id: '/customer/product/$productId',
+    path: '/customer/product/$productId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -94,11 +129,16 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/shop/$slug': typeof ShopSlugRoute
+  '/customer/cart': typeof AuthenticatedCustomerCartRoute
+  '/customer/dashboard': typeof AuthenticatedCustomerDashboardRoute
+  '/customer/home': typeof AuthenticatedCustomerHomeRoute
   '/customer/onboarding': typeof AuthenticatedCustomerOnboardingRoute
+  '/customer/preview': typeof AuthenticatedCustomerPreviewRoute
   '/entrepreneur/products': typeof AuthenticatedEntrepreneurProductsRoute
   '/entrepreneur/register': typeof AuthenticatedEntrepreneurRegisterRoute
   '/entrepreneur/shop': typeof AuthenticatedEntrepreneurShopRoute
   '/entrepreneur/success': typeof AuthenticatedEntrepreneurSuccessRoute
+  '/customer/product/$productId': typeof AuthenticatedCustomerProductProductIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -107,11 +147,16 @@ export interface FileRoutesByTo {
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/shop/$slug': typeof ShopSlugRoute
+  '/customer/cart': typeof AuthenticatedCustomerCartRoute
+  '/customer/dashboard': typeof AuthenticatedCustomerDashboardRoute
+  '/customer/home': typeof AuthenticatedCustomerHomeRoute
   '/customer/onboarding': typeof AuthenticatedCustomerOnboardingRoute
+  '/customer/preview': typeof AuthenticatedCustomerPreviewRoute
   '/entrepreneur/products': typeof AuthenticatedEntrepreneurProductsRoute
   '/entrepreneur/register': typeof AuthenticatedEntrepreneurRegisterRoute
   '/entrepreneur/shop': typeof AuthenticatedEntrepreneurShopRoute
   '/entrepreneur/success': typeof AuthenticatedEntrepreneurSuccessRoute
+  '/customer/product/$productId': typeof AuthenticatedCustomerProductProductIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -122,11 +167,16 @@ export interface FileRoutesById {
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/auth_/callback': typeof AuthCallbackRoute
   '/shop/$slug': typeof ShopSlugRoute
+  '/_authenticated/customer/cart': typeof AuthenticatedCustomerCartRoute
+  '/_authenticated/customer/dashboard': typeof AuthenticatedCustomerDashboardRoute
+  '/_authenticated/customer/home': typeof AuthenticatedCustomerHomeRoute
   '/_authenticated/customer/onboarding': typeof AuthenticatedCustomerOnboardingRoute
+  '/_authenticated/customer/preview': typeof AuthenticatedCustomerPreviewRoute
   '/_authenticated/entrepreneur/products': typeof AuthenticatedEntrepreneurProductsRoute
   '/_authenticated/entrepreneur/register': typeof AuthenticatedEntrepreneurRegisterRoute
   '/_authenticated/entrepreneur/shop': typeof AuthenticatedEntrepreneurShopRoute
   '/_authenticated/entrepreneur/success': typeof AuthenticatedEntrepreneurSuccessRoute
+  '/_authenticated/customer/product/$productId': typeof AuthenticatedCustomerProductProductIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -137,11 +187,16 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/auth/callback'
     | '/shop/$slug'
+    | '/customer/cart'
+    | '/customer/dashboard'
+    | '/customer/home'
     | '/customer/onboarding'
+    | '/customer/preview'
     | '/entrepreneur/products'
     | '/entrepreneur/register'
     | '/entrepreneur/shop'
     | '/entrepreneur/success'
+    | '/customer/product/$productId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -150,11 +205,16 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/auth/callback'
     | '/shop/$slug'
+    | '/customer/cart'
+    | '/customer/dashboard'
+    | '/customer/home'
     | '/customer/onboarding'
+    | '/customer/preview'
     | '/entrepreneur/products'
     | '/entrepreneur/register'
     | '/entrepreneur/shop'
     | '/entrepreneur/success'
+    | '/customer/product/$productId'
   id:
     | '__root__'
     | '/'
@@ -164,11 +224,16 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard'
     | '/auth_/callback'
     | '/shop/$slug'
+    | '/_authenticated/customer/cart'
+    | '/_authenticated/customer/dashboard'
+    | '/_authenticated/customer/home'
     | '/_authenticated/customer/onboarding'
+    | '/_authenticated/customer/preview'
     | '/_authenticated/entrepreneur/products'
     | '/_authenticated/entrepreneur/register'
     | '/_authenticated/entrepreneur/shop'
     | '/_authenticated/entrepreneur/success'
+    | '/_authenticated/customer/product/$productId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -231,11 +296,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShopSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/customer/cart': {
+      id: '/_authenticated/customer/cart'
+      path: '/customer/cart'
+      fullPath: '/customer/cart'
+      preLoaderRoute: typeof AuthenticatedCustomerCartRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/customer/dashboard': {
+      id: '/_authenticated/customer/dashboard'
+      path: '/customer/dashboard'
+      fullPath: '/customer/dashboard'
+      preLoaderRoute: typeof AuthenticatedCustomerDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/customer/home': {
+      id: '/_authenticated/customer/home'
+      path: '/customer/home'
+      fullPath: '/customer/home'
+      preLoaderRoute: typeof AuthenticatedCustomerHomeRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/customer/onboarding': {
       id: '/_authenticated/customer/onboarding'
       path: '/customer/onboarding'
       fullPath: '/customer/onboarding'
       preLoaderRoute: typeof AuthenticatedCustomerOnboardingRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/customer/preview': {
+      id: '/_authenticated/customer/preview'
+      path: '/customer/preview'
+      fullPath: '/customer/preview'
+      preLoaderRoute: typeof AuthenticatedCustomerPreviewRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/entrepreneur/products': {
@@ -266,27 +359,45 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedEntrepreneurSuccessRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/customer/product/$productId': {
+      id: '/_authenticated/customer/product/$productId'
+      path: '/customer/product/$productId'
+      fullPath: '/customer/product/$productId'
+      preLoaderRoute: typeof AuthenticatedCustomerProductProductIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedCustomerCartRoute: typeof AuthenticatedCustomerCartRoute
+  AuthenticatedCustomerDashboardRoute: typeof AuthenticatedCustomerDashboardRoute
+  AuthenticatedCustomerHomeRoute: typeof AuthenticatedCustomerHomeRoute
   AuthenticatedCustomerOnboardingRoute: typeof AuthenticatedCustomerOnboardingRoute
+  AuthenticatedCustomerPreviewRoute: typeof AuthenticatedCustomerPreviewRoute
   AuthenticatedEntrepreneurProductsRoute: typeof AuthenticatedEntrepreneurProductsRoute
   AuthenticatedEntrepreneurRegisterRoute: typeof AuthenticatedEntrepreneurRegisterRoute
   AuthenticatedEntrepreneurShopRoute: typeof AuthenticatedEntrepreneurShopRoute
   AuthenticatedEntrepreneurSuccessRoute: typeof AuthenticatedEntrepreneurSuccessRoute
+  AuthenticatedCustomerProductProductIdRoute: typeof AuthenticatedCustomerProductProductIdRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedCustomerCartRoute: AuthenticatedCustomerCartRoute,
+  AuthenticatedCustomerDashboardRoute: AuthenticatedCustomerDashboardRoute,
+  AuthenticatedCustomerHomeRoute: AuthenticatedCustomerHomeRoute,
   AuthenticatedCustomerOnboardingRoute: AuthenticatedCustomerOnboardingRoute,
+  AuthenticatedCustomerPreviewRoute: AuthenticatedCustomerPreviewRoute,
   AuthenticatedEntrepreneurProductsRoute:
     AuthenticatedEntrepreneurProductsRoute,
   AuthenticatedEntrepreneurRegisterRoute:
     AuthenticatedEntrepreneurRegisterRoute,
   AuthenticatedEntrepreneurShopRoute: AuthenticatedEntrepreneurShopRoute,
   AuthenticatedEntrepreneurSuccessRoute: AuthenticatedEntrepreneurSuccessRoute,
+  AuthenticatedCustomerProductProductIdRoute:
+    AuthenticatedCustomerProductProductIdRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
