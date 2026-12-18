@@ -10,5 +10,7 @@
 - [x] Add entrepreneur product management workspace
 - [x] Allow immediate account access and role-based workspace navigation
 - [x] Expand the AARA INSIGHTS entrepreneur portal with orders and business insights
+- [x] Add owner-scoped AI Intelligence with live sales, attention, stock, and private assistant evidence
+- [ ] Connect verified external market research and add downloadable monthly intelligence reports
 - [ ] Expand customer marketplace payments, shipment tracking, questionnaires, and feedback flows
 - [x] Prepare a separate, browser-only Bright Path Foundation education demo without changing AARA INSIGHTS data or accounts

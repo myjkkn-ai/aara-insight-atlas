@@ -14,6 +14,42 @@ export type Database = {
   }
   public: {
     Tables: {
+      ai_business_messages: {
+        Row: {
+          business_id: string
+          content: string
+          created_at: string
+          id: string
+          owner_id: string
+          role: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          content: string
+          created_at?: string
+          id?: string
+          owner_id: string
+          role: string
+        }
+        Update: {
+          business_id?: string
+          content?: string
+          created_at?: string
+          id?: string
+          owner_id?: string
+          role?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_business_messages_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       businesses: {
         Row: {
           address: string | null
@@ -1029,6 +1065,7 @@ export type Database = {
         Args: { p_product_id: string }
         Returns: boolean
       }
+      get_business_intelligence: { Args: { p_days?: number }; Returns: Json }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

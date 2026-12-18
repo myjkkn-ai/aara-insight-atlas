@@ -1,0 +1,1 @@
+CREATE INDEX IF NOT EXISTS ai_business_messages_business_id_idx ON public.ai_business_messages(business_id);
