@@ -8,6 +8,6 @@
 - [x] Build customer discovery, cart, saved products, customer profile, orders, and private AI product preview
 - [ ] Build live analysis, reports, and improvement tracking
 - [x] Add entrepreneur product management workspace
-- [x] Add automatic email verification, resend, and role-based post-verification navigation
+- [x] Allow immediate account access and role-based workspace navigation
 - [ ] Expand the AARA INSIGHTS entrepreneur portal with orders and business insights
 - [ ] Expand customer marketplace payments, shipment tracking, questionnaires, and feedback flows
