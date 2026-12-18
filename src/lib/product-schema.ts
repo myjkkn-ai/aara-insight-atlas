@@ -10,6 +10,7 @@ export const productDraftSchema = z.object({
   description: z.string().trim().max(2000),
   expectedPrice: money,
   inventoryQuantity: quantity,
+  availabilityStatus: z.enum(["in_stock", "out_of_stock"]),
   lowStockThreshold: quantity,
   developmentStage: z.string().trim().max(80),
   targetCustomer: z.string().trim().max(200),

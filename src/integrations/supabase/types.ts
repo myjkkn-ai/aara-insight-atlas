@@ -486,6 +486,7 @@ export type Database = {
       }
       products: {
         Row: {
+          availability_status: string
           business_id: string
           category: string
           created_at: string
@@ -495,6 +496,7 @@ export type Database = {
           features: string[]
           id: string
           inventory_quantity: number
+          listing_status: string
           low_stock_threshold: number
           materials: string | null
           name: string
@@ -506,6 +508,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          availability_status?: string
           business_id: string
           category: string
           created_at?: string
@@ -515,6 +518,7 @@ export type Database = {
           features?: string[]
           id?: string
           inventory_quantity?: number
+          listing_status?: string
           low_stock_threshold?: number
           materials?: string | null
           name: string
@@ -525,6 +529,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          availability_status?: string
           business_id?: string
           category?: string
           created_at?: string
@@ -534,6 +539,7 @@ export type Database = {
           features?: string[]
           id?: string
           inventory_quantity?: number
+          listing_status?: string
           low_stock_threshold?: number
           materials?: string | null
           name?: string

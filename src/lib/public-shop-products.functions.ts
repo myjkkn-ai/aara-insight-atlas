@@ -29,6 +29,8 @@ export const getPublicShopProducts = createServerFn({ method: "GET" })
       .from("products")
       .select("id, name, category, description, expected_price, inventory_quantity")
       .eq("business_id", shop.business_id)
+      .eq("listing_status", "published")
+      .eq("availability_status", "in_stock")
       .order("created_at", { ascending: false });
     if (productError || !products?.length) return { products: [] as PublicProduct[] };
 

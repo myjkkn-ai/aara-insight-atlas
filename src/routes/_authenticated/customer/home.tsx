@@ -38,7 +38,7 @@ function CustomerHome() {
     const { data: profile } = await supabase.from("profiles").select("account_type, customer_preferences").eq("id", user.id).maybeSingle();
     if (profile?.account_type === "entrepreneur") { await navigate({ to: "/entrepreneur/shop" }); return; }
     const [{ data: productRows, error }, { data: wishlistRows }] = await Promise.all([
-      supabase.from("products").select("id, name, category, description, expected_price, inventory_quantity, created_at, business_id").gt("inventory_quantity", 0).order("created_at", { ascending: false }).limit(60),
+      supabase.from("products").select("id, name, category, description, expected_price, inventory_quantity, created_at, business_id").eq("listing_status", "published").eq("availability_status", "in_stock").gt("inventory_quantity", 0).order("created_at", { ascending: false }).limit(60),
       supabase.from("customer_wishlists").select("product_id").eq("customer_id", user.id),
     ]);
     if (error) toast.error(error.message);
