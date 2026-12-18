@@ -21,7 +21,7 @@ export function QrCodeCard({ shopName, shopUrl }: { shopName: string; shopUrl: s
 
   async function copy() {
     await navigator.clipboard.writeText(shopUrl);
-    toast.success("Product-upload link copied.");
+    toast.success("Public shop link copied.");
   }
 
   async function share() {
@@ -34,8 +34,8 @@ export function QrCodeCard({ shopName, shopUrl }: { shopName: string; shopUrl: s
 
   return <section className="border border-border bg-card p-5 sm:p-7">
     <div className="grid gap-7 md:grid-cols-[minmax(180px,230px)_1fr] md:items-center">
-      <div className="border border-gold bg-background p-3"><img src={image} alt={`QR code for ${shopName}`} className="aspect-square w-full" /></div>
-      <div><p className="text-xs font-bold uppercase tracking-[0.18em] text-gold">Product upload QR</p><h2 className="mt-2 text-3xl text-primary">{shopName}</h2><p className="mt-2 break-all text-sm text-muted-foreground">{shopUrl}</p><p className="mt-4 text-sm text-muted-foreground">Scan with your phone to open your private product-upload workspace. You must sign in as this shop owner.</p>
+      <div className="border border-gold bg-background p-3">{image ? <img src={image} alt={`QR code for ${shopName}`} className="aspect-square w-full" /> : <div className="aspect-square w-full" aria-label="Preparing shop QR code" />}</div>
+      <div><p className="text-xs font-bold uppercase tracking-[0.18em] text-gold">Public shop QR</p><h2 className="mt-2 text-3xl text-primary">{shopName}</h2><p className="mt-2 break-all text-sm text-muted-foreground">{shopUrl}</p><p className="mt-4 text-sm text-muted-foreground">Customers can scan this QR code with any camera or QR scanner to browse your published products without signing in.</p>
         <div className="mt-6 flex flex-wrap gap-2">
           <Button type="button" size="sm" onClick={download}><Download /> Download</Button>
           <Button type="button" size="sm" variant="outline" onClick={() => window.print()}><Printer /> Print</Button>

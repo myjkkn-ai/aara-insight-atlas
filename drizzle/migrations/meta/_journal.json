@@ -92,6 +92,13 @@
       "when": 1797583685040,
       "tag": "0012_fix_entrepreneur_order_read_policies",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1797603210489,
+      "tag": "0013_public_shopfront_contact_sync",
+      "breakpoints": true
     }
   ]
 }

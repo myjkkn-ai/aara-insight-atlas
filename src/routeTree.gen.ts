@@ -15,6 +15,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BrightPathDemoRouteImport } from './routes/bright-path-demo'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as ProductProductIdRouteImport } from './routes/product.$productId'
 import { Route as ShopSlugRouteImport } from './routes/shop.$slug'
 import { Route as AuthenticatedCustomerCartRouteImport } from './routes/_authenticated/customer/cart'
 import { Route as AuthenticatedCustomerDashboardRouteImport } from './routes/_authenticated/customer/dashboard'
@@ -54,6 +55,11 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const ProductProductIdRoute = ProductProductIdRouteImport.update({
+  id: '/product/$productId',
+  path: '/product/$productId',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ShopSlugRoute = ShopSlugRouteImport.update({
   id: '/shop/$slug',
@@ -121,6 +127,7 @@ export interface FileRoutesByFullPath {
   '/bright-path-demo': typeof BrightPathDemoRoute
   '/reset-password': typeof ResetPasswordRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/product/$productId': typeof ProductProductIdRoute
   '/shop/$slug': typeof ShopSlugRoute
   '/customer/cart': typeof AuthenticatedCustomerCartRoute
   '/customer/dashboard': typeof AuthenticatedCustomerDashboardRoute
@@ -138,6 +145,7 @@ export interface FileRoutesByTo {
   '/bright-path-demo': typeof BrightPathDemoRoute
   '/reset-password': typeof ResetPasswordRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/product/$productId': typeof ProductProductIdRoute
   '/shop/$slug': typeof ShopSlugRoute
   '/customer/cart': typeof AuthenticatedCustomerCartRoute
   '/customer/dashboard': typeof AuthenticatedCustomerDashboardRoute
@@ -157,6 +165,7 @@ export interface FileRoutesById {
   '/bright-path-demo': typeof BrightPathDemoRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/product/$productId': typeof ProductProductIdRoute
   '/shop/$slug': typeof ShopSlugRoute
   '/_authenticated/customer/cart': typeof AuthenticatedCustomerCartRoute
   '/_authenticated/customer/dashboard': typeof AuthenticatedCustomerDashboardRoute
@@ -176,6 +185,7 @@ export interface FileRouteTypes {
     | '/bright-path-demo'
     | '/reset-password'
     | '/dashboard'
+    | '/product/$productId'
     | '/shop/$slug'
     | '/customer/cart'
     | '/customer/dashboard'
@@ -193,6 +203,7 @@ export interface FileRouteTypes {
     | '/bright-path-demo'
     | '/reset-password'
     | '/dashboard'
+    | '/product/$productId'
     | '/shop/$slug'
     | '/customer/cart'
     | '/customer/dashboard'
@@ -211,6 +222,7 @@ export interface FileRouteTypes {
     | '/bright-path-demo'
     | '/reset-password'
     | '/_authenticated/dashboard'
+    | '/product/$productId'
     | '/shop/$slug'
     | '/_authenticated/customer/cart'
     | '/_authenticated/customer/dashboard'
@@ -229,6 +241,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   BrightPathDemoRoute: typeof BrightPathDemoRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  ProductProductIdRoute: typeof ProductProductIdRoute
   ShopSlugRoute: typeof ShopSlugRoute
 }
 
@@ -275,6 +288,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/dashboard'
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/product/$productId': {
+      id: '/product/$productId'
+      path: '/product/$productId'
+      fullPath: '/product/$productId'
+      preLoaderRoute: typeof ProductProductIdRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/shop/$slug': {
       id: '/shop/$slug'
@@ -387,6 +407,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   BrightPathDemoRoute: BrightPathDemoRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  ProductProductIdRoute: ProductProductIdRoute,
   ShopSlugRoute: ShopSlugRoute,
 }
 export const routeTree = rootRouteImport

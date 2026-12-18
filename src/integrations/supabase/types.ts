@@ -648,6 +648,8 @@ export type Database = {
           custom_category: string | null
           district: string | null
           location: string | null
+          public_contact_email: string | null
+          public_shop_phone: string | null
           registration_status: string
           shop_category: string
           shop_code: string
@@ -664,6 +666,8 @@ export type Database = {
           custom_category?: string | null
           district?: string | null
           location?: string | null
+          public_contact_email?: string | null
+          public_shop_phone?: string | null
           registration_status?: string
           shop_category: string
           shop_code: string
@@ -679,6 +683,8 @@ export type Database = {
           custom_category?: string | null
           district?: string | null
           location?: string | null
+          public_contact_email?: string | null
+          public_shop_phone?: string | null
           registration_status?: string
           shop_category?: string
           shop_code?: string

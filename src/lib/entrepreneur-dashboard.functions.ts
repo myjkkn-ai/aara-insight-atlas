@@ -41,7 +41,6 @@ export const recordProductVisit = createServerFn({ method: "POST" })
       .select("id, business_id")
       .eq("id", data.productId)
       .eq("listing_status", "published")
-      .eq("availability_status", "in_stock")
       .maybeSingle();
 
     if (!product) return { recorded: false };
