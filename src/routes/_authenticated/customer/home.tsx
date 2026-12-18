@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import { getPersonalizedRecommendations } from "@/lib/customer-ai.functions";
+import { getCustomerProductMedia } from "@/lib/customer-media.functions";
 import { preferenceList, priceLabel, type CustomerProduct } from "@/lib/customer-portal";
 
 export const Route = createFileRoute("/_authenticated/customer/home")({
@@ -36,19 +37,16 @@ function CustomerHome() {
     if (!user) { await navigate({ to: "/auth" }); return; }
     const { data: profile } = await supabase.from("profiles").select("account_type, customer_preferences").eq("id", user.id).maybeSingle();
     if (profile?.account_type === "entrepreneur") { await navigate({ to: "/entrepreneur/shop" }); return; }
-    const [{ data: productRows, error }, { data: imageRows }, { data: wishlistRows }] = await Promise.all([
+    const [{ data: productRows, error }, { data: wishlistRows }] = await Promise.all([
       supabase.from("products").select("id, name, category, description, expected_price, inventory_quantity, created_at, business_id").gt("inventory_quantity", 0).order("created_at", { ascending: false }).limit(60),
-      supabase.from("product_images").select("product_id, storage_path, alt_text").order("sort_order").limit(120),
       supabase.from("customer_wishlists").select("product_id").eq("customer_id", user.id),
     ]);
     if (error) toast.error(error.message);
     const rows = productRows ?? [];
     const businessIds = [...new Set(rows.map((product) => product.business_id))];
     const { data: shopRows } = businessIds.length ? await supabase.from("public_shop_profiles").select("business_id, shop_name").in("business_id", businessIds) : { data: [] as Shop[] };
-    const resolvedImages = await Promise.all((imageRows ?? []).map(async (image) => {
-      const { data } = await supabase.storage.from("product-images").createSignedUrl(image.storage_path, 60 * 60);
-      return { ...image, url: data?.signedUrl ?? null };
-    }));
+    const mediaResult = rows.length ? await getCustomerProductMedia({ data: { productIds: rows.map((product) => product.id) } }) : { media: [] };
+    const resolvedImages = mediaResult.media.map((image) => ({ product_id: image.productId, storage_path: image.storagePath, alt_text: image.altText, url: image.url }));
     setProducts(rows); setImages(resolvedImages); setShops(shopRows ?? []); setWishlist(new Set((wishlistRows ?? []).map((item) => item.product_id))); setPreferences(preferenceList(profile?.customer_preferences)); setLoading(false);
   }
   useEffect(() => { void load(); }, []);

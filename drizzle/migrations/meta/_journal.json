@@ -64,6 +64,13 @@
       "when": 1797501640715,
       "tag": "0008_index_customer_variant_relations",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797576635193,
+      "tag": "0009_secure_product_media_access",
+      "breakpoints": true
     }
   ]
 }
