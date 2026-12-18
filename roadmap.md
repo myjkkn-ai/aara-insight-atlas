@@ -11,3 +11,4 @@
 - [x] Allow immediate account access and role-based workspace navigation
 - [x] Expand the AARA INSIGHTS entrepreneur portal with orders and business insights
 - [ ] Expand customer marketplace payments, shipment tracking, questionnaires, and feedback flows
+- [x] Prepare a separate, browser-only Bright Path Foundation education demo without changing AARA INSIGHTS data or accounts
