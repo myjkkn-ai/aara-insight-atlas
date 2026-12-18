@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-const money = z.string().trim().refine((value) => value === "" || (Number.isFinite(Number(value)) && Number(value) >= 0), "Enter a valid non-negative amount.");
+const money = z.string().trim().min(1, "Enter a product price.").refine((value) => Number.isFinite(Number(value)) && Number(value) >= 0, "Enter a valid non-negative amount.");
 const quantity = z.string().trim().regex(/^\d+$/, "Enter a whole number of units.");
 
 export const productDraftSchema = z.object({

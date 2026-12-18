@@ -13,4 +13,8 @@ describe("entrepreneur product validation", () => {
   it("rejects a variation without a name", () => {
     expect(variantDraftSchema.safeParse({ name: "", sku: "RED-S", priceAdjustment: "0", inventoryQuantity: "10" }).success).toBe(false);
   });
+  it("requires a product price for uploads", () => {
+    expect(productDraftSchema.safeParse({ name: "Silk Stole", category: "Apparel", sku: "", description: "", expectedPrice: "", inventoryQuantity: "4", lowStockThreshold: "1", developmentStage: "Ready", targetCustomer: "", materials: "", features: "", researchObjective: "" }).success).toBe(false);
+  });
+
 });

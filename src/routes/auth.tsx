@@ -9,12 +9,14 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { authenticationErrorMessage, normalizeAuthEmail } from "@/lib/auth-input";
 
 export const Route = createFileRoute("/auth")({
+  validateSearch: (search: Record<string, unknown>): { returnTo?: "product-upload" } => search["returnTo"] === "product-upload" ? { returnTo: "product-upload" } : {},
   head: () => ({ meta: [{ title: "Sign in | Aara Insights" }, { name: "description", content: "Access your Aara Insights research workspace." }, { property: "og:title", content: "Sign in to Aara Insights" }, { property: "og:description", content: "Access your research workspace." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Auth,
 });
 
 function Auth() {
   const navigate = useNavigate();
+  const { returnTo } = Route.useSearch();
   const [signup, setSignup] = useState(false);
   const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState("");
@@ -32,7 +34,8 @@ function Auth() {
         ? await supabase.auth.signUp({ email: normalizedEmail, password, options: { data: { full_name: name, account_type: accountType } } })
         : await supabase.auth.signInWithPassword({ email: normalizedEmail, password });
       if (result.error) { toast.error(authenticationErrorMessage(signup ? "signup" : "signin", result.error.message)); return; }
-      await navigate({ to: "/dashboard" });
+      if (returnTo === "product-upload") await navigate({ to: "/entrepreneur/products", search: { upload: true } });
+      else await navigate({ to: "/dashboard" });
     } catch {
       toast.error("We could not reach account access right now. Please try again.");
     } finally {

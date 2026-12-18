@@ -3,9 +3,12 @@ import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
-  beforeLoad: async () => {
+  beforeLoad: async ({ location }) => {
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) throw redirect({ to: "/auth" });
+    if (!user) {
+      const isProductUpload = location.pathname === "/entrepreneur/products" && location.href.includes("upload=1");
+      throw redirect({ to: "/auth", search: isProductUpload ? { returnTo: "product-upload" } : {} });
+    }
   },
   component: () => <Outlet />,
 });
