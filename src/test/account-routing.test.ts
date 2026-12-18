@@ -13,4 +13,8 @@ describe("account home navigation", () => {
   it("sends a customer to the customer discovery home", () => {
     expect(accountHomePath("customer", false)).toBe("/customer/home");
   });
+
+  it("keeps a business owner in the entrepreneur workspace even when a profile role is unavailable", () => {
+    expect(accountHomePath(null, true)).toBe("/entrepreneur/shop");
+  });
 });
