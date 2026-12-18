@@ -34,6 +34,14 @@ function Auth() {
         ? await supabase.auth.signUp({ email: normalizedEmail, password, options: { data: { full_name: name, account_type: accountType } } })
         : await supabase.auth.signInWithPassword({ email: normalizedEmail, password });
       if (result.error) { toast.error(authenticationErrorMessage(signup ? "signup" : "signin", result.error.message)); return; }
+      if (signup && !result.data.session) {
+        const { data: sessionResult } = await supabase.auth.getSession();
+        if (!sessionResult.session) {
+          toast.error("Your account was created, but we could not start your session. Please sign in with your new details.");
+          setSignup(false);
+          return;
+        }
+      }
       if (returnTo === "product-upload") await navigate({ to: "/entrepreneur/products", search: { upload: true } });
       else await navigate({ to: "/dashboard" });
     } catch {

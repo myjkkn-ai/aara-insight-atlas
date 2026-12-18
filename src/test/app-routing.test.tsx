@@ -30,4 +30,12 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).toBe("/_authenticated/customer/product/$productId");
   });
+
+  it("matches the protected entrepreneur dashboard", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/entrepreneur/shop");
+
+    expect(matches.at(-1)?.fullPath).toBe("/entrepreneur/shop");
+  });
 });

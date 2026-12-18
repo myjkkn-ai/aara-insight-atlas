@@ -307,6 +307,8 @@ export type Database = {
         Row: {
           created_at: string
           customer_id: string
+          customer_name: string | null
+          entrepreneur_status: string
           id: string
           status: string
           subtotal: number
@@ -316,6 +318,8 @@ export type Database = {
         Insert: {
           created_at?: string
           customer_id: string
+          customer_name?: string | null
+          entrepreneur_status?: string
           id?: string
           status?: string
           subtotal?: number
@@ -324,6 +328,8 @@ export type Database = {
         Update: {
           created_at?: string
           customer_id?: string
+          customer_name?: string | null
+          entrepreneur_status?: string
           id?: string
           status?: string
           subtotal?: number
@@ -477,6 +483,49 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "product_versions_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_views: {
+        Row: {
+          business_id: string
+          id: string
+          product_id: string
+          view_date: string
+          viewed_at: string
+          visitor_key: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          id?: string
+          product_id: string
+          view_date?: string
+          viewed_at?: string
+          visitor_key: string
+        }
+        Update: {
+          business_id?: string
+          id?: string
+          product_id?: string
+          view_date?: string
+          viewed_at?: string
+          visitor_key?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_views_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_views_product_id_fkey"
             columns: ["product_id"]
             isOneToOne: false
             referencedRelation: "products"
@@ -864,6 +913,39 @@ export type Database = {
           },
         ]
       }
+      shop_visits: {
+        Row: {
+          business_id: string
+          id: string
+          viewed_at: string
+          visit_date: string
+          visitor_key: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          id?: string
+          viewed_at?: string
+          visit_date?: string
+          visitor_key: string
+        }
+        Update: {
+          business_id?: string
+          id?: string
+          viewed_at?: string
+          visit_date?: string
+          visitor_key?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "shop_visits_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           id: string
@@ -933,6 +1015,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      entrepreneur_owns_order: {
+        Args: { p_order_id: string }
+        Returns: boolean
+      }
+      entrepreneur_owns_product: {
+        Args: { p_product_id: string }
+        Returns: boolean
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -941,6 +1031,10 @@ export type Database = {
         Returns: boolean
       }
       meyora_shop_slug: { Args: { value: string }; Returns: string }
+      update_entrepreneur_order_status: {
+        Args: { p_order_id: string; p_status: string }
+        Returns: undefined
+      }
     }
     Enums: {
       account_type: "entrepreneur" | "customer"

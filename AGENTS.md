@@ -41,3 +41,4 @@ use the editor.
 - Route signed-in accounts directly to the correct workspace from their account role and business status.
 - Normalize email addresses in one reusable helper before all authentication requests so login, verification resend, and password recovery use the same account identity.
 - Keep customer commerce records, preferences, and virtual previews scoped to the signed-in customer; expose only customer-safe product, shop, and media details for discovery.
+- Record shop and product visits separately from dashboard loads, deduplicated per visitor and day, so entrepreneur analytics reflect customer activity.

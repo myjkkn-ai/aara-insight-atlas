@@ -127,7 +127,8 @@ function EntrepreneurRegister() {
       const { data: business, error } = await supabase.from("businesses").insert({ owner_id: user.id, name: shop.name, category: shop.category, custom_category: shop.customCategory || null, description: shop.description, logo_path: logoPath, location: shop.location, contact_email: shop.email, shop_phone: shop.phone, alternative_phone: shop.alternativePhone || null, instagram_url: shop.instagram || null, social_media_url: shop.social || null, address: shop.address, district: shop.district, state: shop.state, pincode: shop.pincode, owner_full_name: owner.fullName, owner_email: owner.email, owner_phone: owner.phone, owner_designation: owner.designation, employee_count: employees.length, stage: "registered" }).select("id, shop_code, shop_slug, name, category").single();
       if (error || !business) throw error ?? new Error("Your shop could not be saved.");
       if (employees.length) { const { error: employeeError } = await supabase.from("shop_employees").insert(employees.map((employee) => ({ shop_id: business.id, owner_id: user.id, employee_name: employee.name, employee_phone: employee.phone || null, employee_email: employee.email || null, designation: employee.designation }))); if (employeeError) throw employeeError; }
-      await navigate({ to: "/entrepreneur/success", search: { shop: business.id } });
+      toast.success("Your shop is ready. Welcome to your entrepreneur dashboard.");
+      await navigate({ to: "/entrepreneur/shop" });
     } catch (error) { toast.error(error instanceof Error ? error.message : "Your shop could not be registered."); } finally { setSubmitting(false); }
   }
 

@@ -9,5 +9,5 @@
 - [ ] Build live analysis, reports, and improvement tracking
 - [x] Add entrepreneur product management workspace
 - [x] Allow immediate account access and role-based workspace navigation
-- [ ] Expand the AARA INSIGHTS entrepreneur portal with orders and business insights
+- [x] Expand the AARA INSIGHTS entrepreneur portal with orders and business insights
 - [ ] Expand customer marketplace payments, shipment tracking, questionnaires, and feedback flows
