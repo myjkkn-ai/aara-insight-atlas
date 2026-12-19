@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BrightPathDemoRouteImport } from './routes/bright-path-demo'
+import { Route as EduEmpowerRouteImport } from './routes/edu-empower'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as ProductProductIdRouteImport } from './routes/product.$productId'
@@ -45,6 +46,11 @@ const AuthRoute = AuthRouteImport.update({
 const BrightPathDemoRoute = BrightPathDemoRouteImport.update({
   id: '/bright-path-demo',
   path: '/bright-path-demo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EduEmpowerRoute = EduEmpowerRouteImport.update({
+  id: '/edu-empower',
+  path: '/edu-empower',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -132,6 +138,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/bright-path-demo': typeof BrightPathDemoRoute
+  '/edu-empower': typeof EduEmpowerRoute
   '/reset-password': typeof ResetPasswordRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/product/$productId': typeof ProductProductIdRoute
@@ -151,6 +158,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/bright-path-demo': typeof BrightPathDemoRoute
+  '/edu-empower': typeof EduEmpowerRoute
   '/reset-password': typeof ResetPasswordRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/product/$productId': typeof ProductProductIdRoute
@@ -172,6 +180,7 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/bright-path-demo': typeof BrightPathDemoRoute
+  '/edu-empower': typeof EduEmpowerRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/product/$productId': typeof ProductProductIdRoute
@@ -193,6 +202,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/bright-path-demo'
+    | '/edu-empower'
     | '/reset-password'
     | '/dashboard'
     | '/product/$productId'
@@ -212,6 +222,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/bright-path-demo'
+    | '/edu-empower'
     | '/reset-password'
     | '/dashboard'
     | '/product/$productId'
@@ -232,6 +243,7 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/auth'
     | '/bright-path-demo'
+    | '/edu-empower'
     | '/reset-password'
     | '/_authenticated/dashboard'
     | '/product/$productId'
@@ -253,6 +265,7 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   BrightPathDemoRoute: typeof BrightPathDemoRoute
+  EduEmpowerRoute: typeof EduEmpowerRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ProductProductIdRoute: typeof ProductProductIdRoute
   ShopSlugRoute: typeof ShopSlugRoute
@@ -286,6 +299,13 @@ declare module '@tanstack/react-router' {
       path: '/bright-path-demo'
       fullPath: '/bright-path-demo'
       preLoaderRoute: typeof BrightPathDemoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/edu-empower': {
+      id: '/edu-empower'
+      path: '/edu-empower'
+      fullPath: '/edu-empower'
+      preLoaderRoute: typeof EduEmpowerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -429,6 +449,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   BrightPathDemoRoute: BrightPathDemoRoute,
+  EduEmpowerRoute: EduEmpowerRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ProductProductIdRoute: ProductProductIdRoute,
   ShopSlugRoute: ShopSlugRoute,

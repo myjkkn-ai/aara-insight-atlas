@@ -15,4 +15,5 @@
 - [ ] Expand customer marketplace payments, shipment tracking, questionnaires, and feedback flows
 - [x] Prepare a separate, browser-only Bright Path Foundation education demo without changing AARA INSIGHTS data or accounts
 - [x] Simplify the Bright Path education demo into an easy everyday learning experience
-- [ ] Build EDU EMPOWER as a complete education access platform after confirming its placement and student-profile storage
+- [x] Build EDU EMPOWER as a separate interactive education experience with browser-only learner progress
+- [ ] Add saved EDU EMPOWER student profiles and full student account access after confirmation
