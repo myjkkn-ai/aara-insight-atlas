@@ -14,3 +14,4 @@
 - [ ] Connect verified external market research and add downloadable monthly intelligence reports
 - [ ] Expand customer marketplace payments, shipment tracking, questionnaires, and feedback flows
 - [x] Prepare a separate, browser-only Bright Path Foundation education demo without changing AARA INSIGHTS data or accounts
+- [x] Simplify the Bright Path education demo into an easy everyday learning experience
