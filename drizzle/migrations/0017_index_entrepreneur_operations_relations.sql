@@ -1,0 +1,3 @@
+CREATE INDEX business_expenses_product_id_idx ON public.business_expenses(product_id);
+CREATE INDEX business_growth_tasks_business_id_idx ON public.business_growth_tasks(business_id);
+CREATE INDEX business_notifications_product_id_idx ON public.business_notifications(product_id);

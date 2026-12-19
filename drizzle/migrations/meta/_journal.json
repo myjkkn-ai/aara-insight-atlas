@@ -113,6 +113,34 @@
       "when": 1797617967828,
       "tag": "0015_index_ai_business_messages_business",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1797660865155,
+      "tag": "0016_add_entrepreneur_operations_center",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1797660882379,
+      "tag": "0017_index_entrepreneur_operations_relations",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1797661220497,
+      "tag": "0018_add_business_marketing_drafts",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1797661236392,
+      "tag": "0019_index_business_marketing_drafts_business",
+      "breakpoints": true
     }
   ]
 }

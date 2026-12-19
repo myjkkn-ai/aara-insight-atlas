@@ -9,6 +9,8 @@ export type IntelligenceProduct = {
   listingStatus: string;
   unitsSold: number;
   revenue: number;
+  expenses: number;
+  estimatedNetProfit: number;
   productViews: number;
   currentCartUnits: number;
 };
@@ -16,7 +18,7 @@ export type IntelligenceProduct = {
 export type BusinessIntelligence = {
   periodDays: number;
   generatedAt: string;
-  totals: { unitsSold: number; revenue: number; productsSold: number; orderCount: number; productViews: number; shopVisits: number };
+  totals: { unitsSold: number; revenue: number; productsSold: number; orderCount: number; customerCount: number; repeatCustomerCount: number; pendingOrders: number; completedOrders: number; expenses: number; estimatedNetProfit: number; productViews: number; shopVisits: number };
   products: IntelligenceProduct[];
   categories: { category: string; unitsSold: number; revenue: number; productViews: number }[];
   dailySales: { date: string; unitsSold: number; revenue: number }[];
@@ -40,7 +42,9 @@ export function parseBusinessIntelligence(value: unknown): BusinessIntelligence 
     generatedAt: asString(source["generatedAt"]),
     totals: {
       unitsSold: asNumber(totals["unitsSold"]), revenue: asNumber(totals["revenue"]), productsSold: asNumber(totals["productsSold"]),
-      orderCount: asNumber(totals["orderCount"]), productViews: asNumber(totals["productViews"]), shopVisits: asNumber(totals["shopVisits"]),
+      orderCount: asNumber(totals["orderCount"]), customerCount: asNumber(totals["customerCount"]), repeatCustomerCount: asNumber(totals["repeatCustomerCount"]),
+      pendingOrders: asNumber(totals["pendingOrders"]), completedOrders: asNumber(totals["completedOrders"]), expenses: asNumber(totals["expenses"]),
+      estimatedNetProfit: asNumber(totals["estimatedNetProfit"]), productViews: asNumber(totals["productViews"]), shopVisits: asNumber(totals["shopVisits"]),
     },
     products: asArray(source["products"]).map((value) => {
       const product = asRecord(value);
@@ -50,7 +54,7 @@ export function parseBusinessIntelligence(value: unknown): BusinessIntelligence 
         currentPrice: typeof price === "number" && Number.isFinite(price) ? price : null,
         inventoryQuantity: asNumber(product["inventoryQuantity"]), lowStockThreshold: asNumber(product["lowStockThreshold"]),
         availabilityStatus: asString(product["availabilityStatus"]), listingStatus: asString(product["listingStatus"]),
-        unitsSold: asNumber(product["unitsSold"]), revenue: asNumber(product["revenue"]), productViews: asNumber(product["productViews"]),
+        unitsSold: asNumber(product["unitsSold"]), revenue: asNumber(product["revenue"]), expenses: asNumber(product["expenses"]), estimatedNetProfit: asNumber(product["estimatedNetProfit"]), productViews: asNumber(product["productViews"]),
         currentCartUnits: asNumber(product["currentCartUnits"]),
       };
     }),

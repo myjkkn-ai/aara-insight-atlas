@@ -17,3 +17,4 @@
 - [x] Simplify the Bright Path education demo into an easy everyday learning experience
 - [x] Build EDU EMPOWER as a separate interactive education experience with browser-only learner progress
 - [ ] Add saved EDU EMPOWER student profiles and full student account access after confirmation
+- [ ] Complete advanced entrepreneur operations: marketing workspace, verified external research, full reports, and customer/location insights when data sources are connected

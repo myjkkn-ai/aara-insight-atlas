@@ -50,6 +50,222 @@ export type Database = {
           },
         ]
       }
+      business_expenses: {
+        Row: {
+          amount: number
+          business_id: string
+          category: string
+          created_at: string
+          id: string
+          notes: string | null
+          occurred_on: string
+          owner_id: string
+          product_id: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          business_id: string
+          category: string
+          created_at?: string
+          id?: string
+          notes?: string | null
+          occurred_on?: string
+          owner_id: string
+          product_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          amount?: number
+          business_id?: string
+          category?: string
+          created_at?: string
+          id?: string
+          notes?: string | null
+          occurred_on?: string
+          owner_id?: string
+          product_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "business_expenses_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "business_expenses_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      business_growth_tasks: {
+        Row: {
+          business_id: string
+          completed_at: string | null
+          created_at: string
+          detail: string | null
+          due_date: string | null
+          horizon_days: number
+          id: string
+          is_completed: boolean
+          owner_id: string
+          target: string | null
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          completed_at?: string | null
+          created_at?: string
+          detail?: string | null
+          due_date?: string | null
+          horizon_days: number
+          id?: string
+          is_completed?: boolean
+          owner_id: string
+          target?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          business_id?: string
+          completed_at?: string | null
+          created_at?: string
+          detail?: string | null
+          due_date?: string | null
+          horizon_days?: number
+          id?: string
+          is_completed?: boolean
+          owner_id?: string
+          target?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "business_growth_tasks_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      business_marketing_drafts: {
+        Row: {
+          business_id: string
+          content: string
+          created_at: string
+          format: string
+          generated_with_ai: boolean
+          id: string
+          owner_id: string
+          product_id: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          content: string
+          created_at?: string
+          format: string
+          generated_with_ai?: boolean
+          id?: string
+          owner_id: string
+          product_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          business_id?: string
+          content?: string
+          created_at?: string
+          format?: string
+          generated_with_ai?: boolean
+          id?: string
+          owner_id?: string
+          product_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "business_marketing_drafts_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "business_marketing_drafts_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      business_notifications: {
+        Row: {
+          business_id: string
+          created_at: string
+          detail: string
+          id: string
+          is_read: boolean
+          owner_id: string
+          product_id: string | null
+          read_at: string | null
+          title: string
+          type: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          created_at?: string
+          detail: string
+          id?: string
+          is_read?: boolean
+          owner_id: string
+          product_id?: string | null
+          read_at?: string | null
+          title: string
+          type: string
+        }
+        Update: {
+          business_id?: string
+          created_at?: string
+          detail?: string
+          id?: string
+          is_read?: boolean
+          owner_id?: string
+          product_id?: string | null
+          read_at?: string | null
+          title?: string
+          type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "business_notifications_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "business_notifications_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       businesses: {
         Row: {
           address: string | null

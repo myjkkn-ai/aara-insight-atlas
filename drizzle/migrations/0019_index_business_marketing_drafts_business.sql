@@ -1,0 +1,1 @@
+CREATE INDEX business_marketing_drafts_business_id_idx ON public.business_marketing_drafts(business_id);

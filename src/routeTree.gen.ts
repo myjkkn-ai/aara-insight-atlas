@@ -23,6 +23,8 @@ import { Route as AuthenticatedCustomerDashboardRouteImport } from './routes/_au
 import { Route as AuthenticatedCustomerHomeRouteImport } from './routes/_authenticated/customer/home'
 import { Route as AuthenticatedCustomerPreviewRouteImport } from './routes/_authenticated/customer/preview'
 import { Route as AuthenticatedEntrepreneurIntelligenceRouteImport } from './routes/_authenticated/entrepreneur/intelligence'
+import { Route as AuthenticatedEntrepreneurMarketingRouteImport } from './routes/_authenticated/entrepreneur/marketing'
+import { Route as AuthenticatedEntrepreneurOperationsRouteImport } from './routes/_authenticated/entrepreneur/operations'
 import { Route as AuthenticatedEntrepreneurProductsRouteImport } from './routes/_authenticated/entrepreneur/products'
 import { Route as AuthenticatedEntrepreneurRegisterRouteImport } from './routes/_authenticated/entrepreneur/register'
 import { Route as AuthenticatedEntrepreneurShopRouteImport } from './routes/_authenticated/entrepreneur/shop'
@@ -103,6 +105,18 @@ const AuthenticatedEntrepreneurIntelligenceRoute =
     path: '/entrepreneur/intelligence',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedEntrepreneurMarketingRoute =
+  AuthenticatedEntrepreneurMarketingRouteImport.update({
+    id: '/entrepreneur/marketing',
+    path: '/entrepreneur/marketing',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedEntrepreneurOperationsRoute =
+  AuthenticatedEntrepreneurOperationsRouteImport.update({
+    id: '/entrepreneur/operations',
+    path: '/entrepreneur/operations',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedEntrepreneurProductsRoute =
   AuthenticatedEntrepreneurProductsRouteImport.update({
     id: '/entrepreneur/products',
@@ -148,6 +162,8 @@ export interface FileRoutesByFullPath {
   '/customer/home': typeof AuthenticatedCustomerHomeRoute
   '/customer/preview': typeof AuthenticatedCustomerPreviewRoute
   '/entrepreneur/intelligence': typeof AuthenticatedEntrepreneurIntelligenceRoute
+  '/entrepreneur/marketing': typeof AuthenticatedEntrepreneurMarketingRoute
+  '/entrepreneur/operations': typeof AuthenticatedEntrepreneurOperationsRoute
   '/entrepreneur/products': typeof AuthenticatedEntrepreneurProductsRoute
   '/entrepreneur/register': typeof AuthenticatedEntrepreneurRegisterRoute
   '/entrepreneur/shop': typeof AuthenticatedEntrepreneurShopRoute
@@ -168,6 +184,8 @@ export interface FileRoutesByTo {
   '/customer/home': typeof AuthenticatedCustomerHomeRoute
   '/customer/preview': typeof AuthenticatedCustomerPreviewRoute
   '/entrepreneur/intelligence': typeof AuthenticatedEntrepreneurIntelligenceRoute
+  '/entrepreneur/marketing': typeof AuthenticatedEntrepreneurMarketingRoute
+  '/entrepreneur/operations': typeof AuthenticatedEntrepreneurOperationsRoute
   '/entrepreneur/products': typeof AuthenticatedEntrepreneurProductsRoute
   '/entrepreneur/register': typeof AuthenticatedEntrepreneurRegisterRoute
   '/entrepreneur/shop': typeof AuthenticatedEntrepreneurShopRoute
@@ -190,6 +208,8 @@ export interface FileRoutesById {
   '/_authenticated/customer/home': typeof AuthenticatedCustomerHomeRoute
   '/_authenticated/customer/preview': typeof AuthenticatedCustomerPreviewRoute
   '/_authenticated/entrepreneur/intelligence': typeof AuthenticatedEntrepreneurIntelligenceRoute
+  '/_authenticated/entrepreneur/marketing': typeof AuthenticatedEntrepreneurMarketingRoute
+  '/_authenticated/entrepreneur/operations': typeof AuthenticatedEntrepreneurOperationsRoute
   '/_authenticated/entrepreneur/products': typeof AuthenticatedEntrepreneurProductsRoute
   '/_authenticated/entrepreneur/register': typeof AuthenticatedEntrepreneurRegisterRoute
   '/_authenticated/entrepreneur/shop': typeof AuthenticatedEntrepreneurShopRoute
@@ -212,6 +232,8 @@ export interface FileRouteTypes {
     | '/customer/home'
     | '/customer/preview'
     | '/entrepreneur/intelligence'
+    | '/entrepreneur/marketing'
+    | '/entrepreneur/operations'
     | '/entrepreneur/products'
     | '/entrepreneur/register'
     | '/entrepreneur/shop'
@@ -232,6 +254,8 @@ export interface FileRouteTypes {
     | '/customer/home'
     | '/customer/preview'
     | '/entrepreneur/intelligence'
+    | '/entrepreneur/marketing'
+    | '/entrepreneur/operations'
     | '/entrepreneur/products'
     | '/entrepreneur/register'
     | '/entrepreneur/shop'
@@ -253,6 +277,8 @@ export interface FileRouteTypes {
     | '/_authenticated/customer/home'
     | '/_authenticated/customer/preview'
     | '/_authenticated/entrepreneur/intelligence'
+    | '/_authenticated/entrepreneur/marketing'
+    | '/_authenticated/entrepreneur/operations'
     | '/_authenticated/entrepreneur/products'
     | '/_authenticated/entrepreneur/register'
     | '/_authenticated/entrepreneur/shop'
@@ -371,6 +397,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedEntrepreneurIntelligenceRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/entrepreneur/marketing': {
+      id: '/_authenticated/entrepreneur/marketing'
+      path: '/entrepreneur/marketing'
+      fullPath: '/entrepreneur/marketing'
+      preLoaderRoute: typeof AuthenticatedEntrepreneurMarketingRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/entrepreneur/operations': {
+      id: '/_authenticated/entrepreneur/operations'
+      path: '/entrepreneur/operations'
+      fullPath: '/entrepreneur/operations'
+      preLoaderRoute: typeof AuthenticatedEntrepreneurOperationsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/entrepreneur/products': {
       id: '/_authenticated/entrepreneur/products'
       path: '/entrepreneur/products'
@@ -416,6 +456,8 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedCustomerHomeRoute: typeof AuthenticatedCustomerHomeRoute
   AuthenticatedCustomerPreviewRoute: typeof AuthenticatedCustomerPreviewRoute
   AuthenticatedEntrepreneurIntelligenceRoute: typeof AuthenticatedEntrepreneurIntelligenceRoute
+  AuthenticatedEntrepreneurMarketingRoute: typeof AuthenticatedEntrepreneurMarketingRoute
+  AuthenticatedEntrepreneurOperationsRoute: typeof AuthenticatedEntrepreneurOperationsRoute
   AuthenticatedEntrepreneurProductsRoute: typeof AuthenticatedEntrepreneurProductsRoute
   AuthenticatedEntrepreneurRegisterRoute: typeof AuthenticatedEntrepreneurRegisterRoute
   AuthenticatedEntrepreneurShopRoute: typeof AuthenticatedEntrepreneurShopRoute
@@ -431,6 +473,10 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedCustomerPreviewRoute: AuthenticatedCustomerPreviewRoute,
   AuthenticatedEntrepreneurIntelligenceRoute:
     AuthenticatedEntrepreneurIntelligenceRoute,
+  AuthenticatedEntrepreneurMarketingRoute:
+    AuthenticatedEntrepreneurMarketingRoute,
+  AuthenticatedEntrepreneurOperationsRoute:
+    AuthenticatedEntrepreneurOperationsRoute,
   AuthenticatedEntrepreneurProductsRoute:
     AuthenticatedEntrepreneurProductsRoute,
   AuthenticatedEntrepreneurRegisterRoute:
